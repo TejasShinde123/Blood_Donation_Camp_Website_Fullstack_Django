@@ -1,0 +1,163 @@
+
+<!-- ============== templates/camp/admin_dashboard.html ============== -->
+{% extends 'camp/base.html' %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<style>
+    /* ===== Camp Request Action Buttons ===== */
+    .btn-success {
+        background: linear-gradient(135deg, #28a745 0%, #6ddf8e 100%);
+        color: #fff;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.85rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(40, 167, 69, 0.35);
+    }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #dc3545 0%, #ff6b6b 100%);
+        color: #fff;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.85rem;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-danger:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 10px rgba(220, 53, 69, 0.35);
+    }
+
+    .btn-sm {
+        margin-left: 0.3rem;
+    }
+
+</style>
+<div class="hero">
+    <h1>Admin Dashboard</h1>
+    <p>Manage donors and camp requests</p>
+</div>
+
+
+<div class="stats">
+    <div class="stat-card">
+        <h3>{{ total_donors }}</h3>
+        <p>Total Donors</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);">
+        <h3>{{ total_camps }}</h3>
+        <p>Camp Requests</p>
+    </div>
+    
+
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 1rem;">Export Donor Data</h2>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem;">
+        <a href="{% url 'download_pdf' %}" class="btn">Download PDF</a>
+        <a href="{% url 'download_excel' %}" class="btn" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">Download Excel</a>
+        <a href="{% url 'download_csv' %}" class="btn" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">Download CSV</a>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">Registered Donors</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Blood Group</th>
+                    <th>City</th>
+                    <th>Registered</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                <tr>
+                    <td>{{ donor.full_name }}</td>
+                    <td>{{ donor.email }}</td>
+                    <td>{{ donor.phone }}</td>
+                    <td><strong style="color: var(--primary);">{{ donor.blood_group }}</strong></td>
+                    <td>{{ donor.city }}</td>
+                    <td>{{ donor.registered_date|date:"M d, Y" }}</td>
+                    <td>
+                        <form method="post" style="display: inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="donor_id" value="{{ donor.id }}">
+                            <button type="submit" name="delete_donor" class="btn" style="padding: 0.5rem 1rem; font-size: 0.9rem; background: linear-gradient(135deg, #f12711 0%, #f5af19 100%);">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 2rem; color: var(--gray);">No donors registered yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">Camp Requests</h2>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Organization</th>
+                    <th>Contact Person</th>
+                    <th>Email</th>
+                    <th>Camp Date</th>
+                    <th>Expected Donors</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for camp in camps %}
+                <tr>
+                    <td>{{ camp.organization_name }}</td>
+                    <td>{{ camp.contact_person }}</td>
+                    <td>{{ camp.email }}</td>
+                    <td>{{ camp.camp_date|date:"M d, Y" }}</td>
+                    <td>{{ camp.expected_donors }}</td>
+                    <td><span style="color: #28a745; font-weight: 600;">{{ camp.status }}</span></td>
+                        <td>
+                            <form method="post" style="display:inline;">
+                            {% csrf_token %}
+                            <input type="hidden" name="camp_id" value="{{ camp.id }}">
+                            <button type="submit" name="accept_camp" class="btn btn-success btn-sm">Accept</button>
+                            </form>
+
+                            <form method="post" style="display:inline;" onsubmit="return confirm('Delete this camp request?');">
+                            {% csrf_token %}
+                            <input type="hidden" name="camp_id" value="{{ camp.id }}">
+                            <button type="submit" name="delete_camp" class="btn btn-danger btn-sm">Delete</button>
+                            </form>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" style="text-align: center; padding: 2rem; color: var(--gray);">No camp requests yet</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

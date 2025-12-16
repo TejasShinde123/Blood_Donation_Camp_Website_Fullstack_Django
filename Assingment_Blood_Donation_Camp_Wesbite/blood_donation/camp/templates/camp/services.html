@@ -1,0 +1,81 @@
+
+
+<!-- ============== templates/camp/services.html ============== -->
+{% extends 'camp/base.html' %}
+
+{% block title %}Services - Blood Donation Camp{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Our Services</h1>
+    <p>Comprehensive Solutions for Blood Donation Camps</p>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">What We Offer</h2>
+    
+    <div style="margin-bottom: 3rem;">
+        <h3 style="color: var(--secondary); margin-bottom: 1rem;">🎯 For Organizations</h3>
+        <ul style="list-style: none; padding: 0;">
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                <strong>Platform Rental:</strong> Rent our complete blood donation management platform for your events
+            </li>
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                <strong>Custom Branding:</strong> Personalize the platform with your organization's branding
+            </li>
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                <strong>Technical Support:</strong> 24/7 technical assistance during your camp events
+            </li>
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--primary);">
+                <strong>Data Analytics:</strong> Comprehensive reports and analytics post-event
+            </li>
+        </ul>
+    </div>
+
+    <div style="margin-bottom: 3rem;">
+        <h3 style="color: var(--secondary); margin-bottom: 1rem;">❤️ For Donors</h3>
+        <ul style="list-style: none; padding: 0;">
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--accent);">
+                <strong>Easy Registration:</strong> Simple online registration process
+            </li>
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--accent);">
+                <strong>Secure Data:</strong> Your information is protected with industry-standard security
+            </li>
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--accent);">
+                <strong>Donation History:</strong> Track your donation history and eligibility
+            </li>
+            <li style="padding: 1rem; margin-bottom: 1rem; background: var(--light); border-radius: 10px; border-left: 4px solid var(--accent);">
+                <strong>Notifications:</strong> Get notified about upcoming blood donation camps
+            </li>
+        </ul>
+    </div>
+
+    <div>
+        <h3 style="color: var(--secondary); margin-bottom: 1rem;">🔧 Technical Features</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem;">
+            <div style="padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Database Management</h4>
+                <p>Complete donor database with search, filter, and sort capabilities</p>
+            </div>
+            <div style="padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Export Options</h4>
+                <p>Export data in PDF, Excel, and CSV formats for easy reporting</p>
+            </div>
+            <div style="padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Edit & Update</h4>
+                <p>Easy editing of donor information with validation</p>
+            </div>
+            <div style="padding: 1.5rem; background: white; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);">
+                <h4 style="color: var(--primary); margin-bottom: 0.5rem;">Secure Access</h4>
+                <p>Role-based access control with admin authentication</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card" style="text-align: center; background: linear-gradient(135deg, var(--light) 0%, white 100%);">
+    <h2 style="color: var(--primary); margin-bottom: 1rem;">Ready to Get Started?</h2>
+    <p style="font-size: 1.2rem; margin-bottom: 2rem;">Contact us today to rent our platform for your next blood donation camp</p>
+    <a href="{% url 'camp_org' %}" class="btn">Request a Camp</a>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+<!-- ============== templates/camp/home.html ============== -->
+{% extends 'camp/base.html' %}
+
+{% block title %}Home - Blood Donation Camp{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Welcome to BloodLife</h1>
+    <p>Your Trusted Partner for Blood Donation Camp Management</p>
+</div>
+
+<div class="services-grid">
+    <div class="service-card">
+        <div class="service-icon">🩸</div>
+        <h3>Easy Registration</h3>
+        <p>Quick and simple donor registration process with secure data management</p>
+    </div>
+    
+    <div class="service-card">
+        <div class="service-icon">🏥</div>
+        <h3>Camp Organization</h3>
+        <p>Rent our platform to organize successful blood donation camps</p>
+    </div>
+    
+    <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Admin Dashboard</h3>
+        <p>Comprehensive management tools with export capabilities</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 1rem;">About BloodLife</h2>
+    <p style="font-size: 1.1rem; line-height: 1.8;">
+        BloodLife is a comprehensive blood donation camp management platform designed to streamline 
+        the entire process of organizing and managing blood donation events. We provide organizations 
+        with the tools they need to save lives efficiently.
+    </p>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 1rem;">Why Choose Us?</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+        <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">✓ Professional Management</h4>
+            <p>Complete donor database management with advanced search and filtering</p>
+        </div>
+        <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">✓ Data Export</h4>
+            <p>Export donor lists in PDF, Excel, and CSV formats</p>
+        </div>
+        <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">✓ Secure Platform</h4>
+            <p>Built with Django for maximum security and reliability</p>
+        </div>
+        <div>
+            <h4 style="color: var(--secondary); margin-bottom: 0.5rem;">✓ Easy Integration</h4>
+            <p>Simple setup process with comprehensive support</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+
+

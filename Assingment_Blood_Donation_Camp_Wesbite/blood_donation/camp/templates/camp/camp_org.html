@@ -1,0 +1,78 @@
+
+
+<!-- ============== templates/camp/camp_org.html ============== -->
+{% extends 'camp/base.html' %}
+
+{% block title %}Camp Organization{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Organize a Blood Donation Camp</h1>
+    <p>Rent our platform for your blood donation event</p>
+</div>
+
+<div class="card">
+    <h2 style="color: var(--primary); margin-bottom: 2rem;">Camp Request Form</h2>
+    <form method="post">
+        {% csrf_token %}
+        
+        <div class="form-group">
+            <label for="id_organization_name">Organization Name *</label>
+            {{ form.organization_name }}
+        </div>
+
+        <div class="form-group">
+            <label for="id_contact_person">Contact Person *</label>
+            {{ form.contact_person }}
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="id_email">Email Address *</label>
+                {{ form.email }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_phone">Phone Number *</label>
+                {{ form.phone }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="id_address">Organization Address *</label>
+            {{ form.address }}
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="id_city">City *</label>
+                {{ form.city }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_state">State *</label>
+                {{ form.state }}
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+                <label for="id_camp_date">Proposed Camp Date *</label>
+                {{ form.camp_date }}
+            </div>
+
+            <div class="form-group">
+                <label for="id_expected_donors">Expected Number of Donors *</label>
+                {{ form.expected_donors }}
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="id_special_requirements">Special Requirements</label>
+            {{ form.special_requirements }}
+        </div>
+
+        <button type="submit" class="btn">Submit Camp Request</button>
+    </form>
+</div>
+{% endblock %}
